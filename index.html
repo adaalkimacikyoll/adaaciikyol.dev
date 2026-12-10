@@ -11,6 +11,7 @@ try { var t = localStorage.getItem('theme'); if (t === 'dark' || t === 'light') 
 if (!document.documentElement.dataset.theme && window.matchMedia('(prefers-color-scheme: dark)').matches) document.documentElement.dataset.theme = 'dark';
 </script>
 <style>
+@font-face { font-family: 'Hand'; font-style: normal; font-weight: 400; font-display: swap; src: url('fonts/hand.woff2') format('woff2'); }
 @font-face { font-family: 'Inter'; font-style: normal; font-weight: 100 900; font-display: swap;
   src: url('fonts/inter-latin.woff2') format('woff2'); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
 @font-face { font-family: 'Inter'; font-style: normal; font-weight: 100 900; font-display: swap;
@@ -513,6 +514,101 @@ footer {
 .jr-year { font-weight: 700; letter-spacing: -0.03em; }
 .jr-title, .pc-title, .exp-company { font-weight: 700; letter-spacing: -0.025em; }
 .contact-left h3 { font-weight: 700; letter-spacing: -0.03em; }
+
+/* ══ NOTEBOOK THEME ══ */
+:root {
+  --paper: #FBFBF7; --paper-2: #EEF1F6; --card: #FFFFFF;
+  --ink: #18203A; --slate: #55607A; --mute: #8A93A8; --rule: #DDE3EC;
+  --cobalt: #2B45FF; --cobalt-ink: #1B32D9; --cobalt-tint: #E3E8FF; --cobalt-text: #2B45FF;
+  --grid: #DCE6F2; --margin: #F3A6B6; --hl: #FFE45C; --tape: rgba(255,214,102,0.78);
+  --lilac: #bba8fc; --lilac-hover: #b89ffb;
+  --field: #FFFFFF; --nav-bg: rgba(251,251,247,0.9);
+  --hand: 'Hand', 'Comic Sans MS', cursive;
+}
+:root[data-theme="dark"] {
+  --paper: #1F2023; --paper-2: #2B2C30; --card: #27282C;
+  --ink: #EDEDEE; --slate: #B2B4BA; --mute: #7C7E85; --rule: #3A3B40;
+  --cobalt: #7F93FF; --cobalt-ink: #9AABFF; --cobalt-tint: rgba(127,147,255,0.14); --cobalt-text: #93A4FF;
+  --grid: rgba(255,255,255,0.05); --margin: rgba(243,166,182,0.35); --hl: rgba(255,228,92,0.32); --tape: rgba(255,214,102,0.5);
+  --field: #1A1B1E; --nav-bg: rgba(31,32,35,0.9);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #1F2023; --paper-2: #2B2C30; --card: #27282C;
+    --ink: #EDEDEE; --slate: #B2B4BA; --mute: #7C7E85; --rule: #3A3B40;
+    --cobalt: #7F93FF; --cobalt-ink: #9AABFF; --cobalt-tint: rgba(127,147,255,0.14); --cobalt-text: #93A4FF;
+    --grid: rgba(255,255,255,0.05); --margin: rgba(243,166,182,0.35); --hl: rgba(255,228,92,0.32); --tape: rgba(255,214,102,0.5);
+    --field: #1A1B1E; --nav-bg: rgba(31,32,35,0.9);
+  }
+}
+body {
+  background-color: var(--paper);
+  background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+body::before {
+  content: ''; position: fixed; top: 0; bottom: 0; left: calc(max(0px, (100vw - 1200px) / 2) + 22px); width: 2px;
+  background: var(--margin); z-index: 0; pointer-events: none;
+}
+nav, #hero, .section-wrap, footer { position: relative; z-index: 1; }
+
+/* hero */
+#hero { display: flex; align-items: center; }
+.hero-name-wrap { position: relative; --nf: min(clamp(56px, 12.2vw, 184px), 18vh); }
+#hero .hero-name { font-size: var(--nf); margin-bottom: 40px; }
+#hero { padding-top: 96px; padding-bottom: 64px; }
+#hero .hero-tag { margin-bottom: 20px; }
+#hero { justify-content: center; }
+#hero .hero-content {
+  display: flex; flex-direction: column; align-items: center; text-align: center; width: 100%;
+}
+#hero .hero-name-wrap { width: 100%; }
+#hero .hero-role { font-size: clamp(24px, 2.4vw, 34px); line-height: 1.3; margin: 0 0 18px; }
+#hero .hero-bio { max-width: 680px; margin: 0 auto 32px; }
+#hero .hero-actions { justify-content: center; }
+#hero .hero-scroll-hint { left: 50%; transform: translateX(-50%); }
+.hero-name .dim {
+  background: linear-gradient(transparent 58%, var(--hl) 58%, var(--hl) 90%, transparent 90%);
+  padding: 0 4px; margin-left: -4px;
+}
+.hand-note {
+  position: absolute; left: calc(50% + var(--nf) * 2.2 + 54px); top: -14px;
+  font-family: var(--hand); font-size: 28px; color: var(--cobalt-text); transform: rotate(-5deg); white-space: nowrap;
+}
+.hand-arrow { position: absolute; left: calc(50% + var(--nf) * 2.2 - 12px); top: 4px; color: var(--cobalt-text); }
+.about-grid .about-card { transform: rotate(2deg); }
+.btn-solid { background: var(--lilac); color: #18203A; border: 1px solid var(--lilac); border-radius: 8px; }
+.btn-solid:hover { background: var(--lilac-hover); border-color: var(--lilac-hover); }
+.btn-ghost { border-radius: 8px; }
+
+/* taped paper cards */
+.about-card, .jr-card { position: relative; box-shadow: 0 14px 30px rgba(24,32,58,0.10); border-radius: 6px; }
+.about-card::before, .jr-card::before {
+  content: ''; position: absolute; top: -13px; left: 50%; width: 104px; height: 26px; margin-left: -52px;
+  background: var(--tape); transform: rotate(-3deg);
+}
+.about-card-header { font-family: var(--hand); font-size: 30px; font-weight: 400; color: var(--cobalt-text); }
+.about-card-header span { font-weight: 400; color: var(--cobalt-text); }
+.info-row { border-top: 1px dashed var(--rule); }
+
+/* handwriting accents on existing labels */
+.sh-label { font-family: var(--hand); font-size: 26px; color: var(--cobalt-text); }
+.jr-year { font-family: var(--hand); font-weight: 400; font-size: 36px; letter-spacing: 0; color: var(--mute); }
+.jr-item.on .jr-year { color: var(--cobalt-text); }
+.jr-item.left.on .jr-card { transform: rotate(-1.2deg); }
+.jr-item.right.on .jr-card { transform: rotate(1deg); }
+.jr-item.now .jr-card { background: #FFF8C9; border: 1px solid #F1E3A0; }
+:root[data-theme="dark"] .jr-item.now .jr-card { background: #34321F; border-color: #514C2C; }
+.jr-item.now.on .jr-year { color: var(--cobalt-text); }
+.proj-card, .skill-box, .contact-form { border-radius: 8px; box-shadow: 0 8px 20px rgba(24,32,58,0.06); }
+.pc-type { font-family: var(--hand); font-size: 22px; font-weight: 400; }
+
+@media (max-width: 960px) {
+  body::before { left: 12px; }
+  #hero .hero-role { margin-bottom: 18px; }
+  #hero { grid-template-columns: 1fr; gap: 48px; }
+  .hand-note, .hand-arrow { display: none; }
+}
 </style>
 </head>
 <body>
@@ -547,10 +643,14 @@ footer {
       <span>//</span> Software Engineering Student · Potsdam, Germany
     </div>
 
+    <div class="hero-name-wrap">
+    <span class="hand-note" aria-hidden="true">that's me!</span>
+    <svg class="hand-arrow" aria-hidden="true" width="70" height="60" viewBox="0 0 70 60"><path d="M65 8 C40 6, 20 20, 10 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><path d="M4 38 L10 50 L20 42" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
     <h1 class="hero-name">
       Ada Alkım<br>
       <span class="dim">Açıkyol</span>
     </h1>
+    </div>
 
     <div class="hero-role">
       Interested in <span class="typed-wrap"><span class="typed-word" id="typed-word"></span><span class="caret"></span></span>
@@ -606,6 +706,7 @@ footer {
         Outside of engineering I served as a Peer Leader at UE Applied Sciences, supporting onboarding and mentoring of new students, building <strong>communication and leadership skills</strong> alongside the technical ones. I currently also work at the <strong>UE Service Center</strong>, staying closely connected to the university community.
       </p>
     </div>
+
 
     <div>
       <div class="about-card">

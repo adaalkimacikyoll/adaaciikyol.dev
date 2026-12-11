@@ -142,6 +142,16 @@ nav {
   border: 1px solid var(--rule); transition: border-color 0.15s, background 0.15s;
 }
 .theme-toggle:hover { border-color: var(--ink); }
+.lang-toggle {
+  height: 38px; padding: 0 12px; border-radius: 100px; cursor: pointer;
+  display: inline-flex; align-items: center; gap: 6px;
+  font: inherit; font-size: 13px; font-weight: 600; letter-spacing: 0.02em;
+  background: transparent; color: var(--mute); border: 1px solid var(--rule);
+  transition: border-color 0.15s;
+}
+.lang-toggle:hover { border-color: var(--ink); }
+.lang-toggle .on { color: var(--ink); }
+.lang-toggle .sep { color: var(--rule); }
 .theme-toggle .moon { display: none; }
 :root[data-theme="dark"] .theme-toggle .sun { display: none; }
 :root[data-theme="dark"] .theme-toggle .moon { display: block; }
@@ -628,6 +638,7 @@ nav, #hero, .section-wrap, footer { position: relative; z-index: 1; }
   </ul>
   <div class="nav-right">
     <div class="nav-badge">open to work</div>
+    <button class="lang-toggle" type="button" aria-label="Auf Deutsch umschalten"><span data-l="en" class="on">EN</span><span class="sep">/</span><span data-l="de">DE</span></button>
     <button class="theme-toggle" type="button" aria-label="Switch to dark mode">
       <svg class="sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M4.2 4.2l1.8 1.8M18 18l1.8 1.8M2 12h2.5M19.5 12H22M4.2 19.8 6 18M18 6l1.8-1.8"/></svg>
       <svg class="moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/></svg>
@@ -1274,7 +1285,8 @@ nav, #hero, .section-wrap, footer { position: relative; z-index: 1; }
 
 <script>
 // ── TYPING EFFECT ──
-const words = ['automotive software.', 'firmware regression testing.', 'embedded systems.', 'AI-powered products.', 'full-stack development.'];
+const WORDS = { en: ['automotive software.', 'firmware regression testing.', 'embedded systems.', 'AI-powered products.', 'full-stack development.'], de: ["Automotive-Software.", "Firmware-Regressionstests.", "eingebetteten Systemen.", "KI-gestützten Produkten.", "Full-Stack-Entwicklung."] };
+let words = WORDS.en;
 let wi = 0, ci = 0, deleting = false;
 const el = document.getElementById('typed-word');
 
@@ -1291,12 +1303,58 @@ function type() {
 }
 type();
 
+// ── LANGUAGE (EN / DE) ──
+const I18N_DE = {"About": "Über mich", "Journey": "Werdegang", "Projects": "Projekte", "Experience": "Erfahrung", "Skills": "Skills", "Contact": "Kontakt", "open to work": "offen für neue Stellen", "Software Engineering Student · Potsdam, Germany": "Software-Engineering-Studentin · Potsdam, Deutschland", "that's me!": "das bin ich!", "Interested in": "Interessiert an", "Software Engineering student at UE Applied Sciences, co-founder of": "Software-Engineering-Studentin an der UE Applied Sciences, Mitgründerin von", ", which is an AI-powered fintech startup. I build real products: from automotive diagnostic tools and firmware testing frameworks to full-stack web apps and mobile experiences.": ", einem KI-gestützten Fintech-Startup. Ich baue echte Produkte: von Diagnosetools für die Automobilbranche und Frameworks für Firmware-Tests bis hin zu Full-Stack-Web-Apps und mobilen Anwendungen.", "View Projects": "Projekte ansehen", "Get in touch": "Kontakt aufnehmen", "scroll": "scrollen", "About me": "Über mich", "who I am": "wer ich bin", "I'm a": "Ich bin", "Software Engineering student": "Software-Engineering-Studentin", "at the University of Europe for Applied Sciences in Potsdam, with a focus on AI-powered applications, embedded systems validation and full-stack development.": "an der University of Europe for Applied Sciences in Potsdam, mit Schwerpunkt auf KI-gestützten Anwendungen, der Validierung eingebetteter Systeme und Full-Stack-Entwicklung.", "As co-founder of": "Als Mitgründerin von", ", I lead development of an AI-powered expense splitting platform, defining architecture, coordinating the team and shipping features to users interface.": " leite ich die Entwicklung einer KI-gestützten Plattform zum Aufteilen von Ausgaben: Ich definiere die Architektur, koordiniere das Team und bringe neue Features zu den Nutzerinnen und Nutzern.", "My technical work spans CAN bus diagnostic tools for automotive ECU testing, automated firmware regression frameworks and full-stack apps with": "Meine technische Arbeit reicht von CAN-Bus-Diagnosetools für ECU-Tests in der Automobilbranche über automatisierte Frameworks für Firmware-Regressionstests bis hin zu Full-Stack-Apps mit", "multi-language AI support": "mehrsprachiger KI-Unterstützung", ". I build things that solve problems people actually have.": ". Ich baue Dinge, die Probleme lösen, die Menschen wirklich haben.", "Outside of engineering I served as a Peer Leader at UE Applied Sciences, supporting onboarding and mentoring of new students, building": "Neben der Technik war ich Peer Leader an der UE Applied Sciences, habe neue Studierende beim Ankommen begleitet und betreut und dabei", "communication and leadership skills": "Kommunikations- und Führungskompetenzen", "alongside the technical ones. I currently also work at the": "neben den technischen aufgebaut. Derzeit arbeite ich außerdem im", ", staying closely connected to the university community.": " und bleibe so eng mit der Hochschulgemeinschaft verbunden.", "status": "Status", "location": "Standort", "Potsdam, Germany": "Potsdam, Deutschland", "university": "Hochschule", "degree": "Abschluss", "startup": "Startup", "Co-founder & CPO @ Taply": "Mitgründerin & CPO @ Taply", "english": "Englisch", "C1 – Advanced": "C1 – Fortgeschritten", "german": "Deutsch", "A2 – Elementary": "A2 – Grundkenntnisse", "looking for": "gesucht", "Junior role": "Junior-Stelle", "My journey": "Mein Werdegang", "milestones": "Meilensteine", "Started B.Sc. Software Engineering": "Beginn des B.Sc. Software Engineering", "Began my degree in Potsdam, building a foundation in software engineering, from programming and algorithms to databases and system design.": "Studienbeginn in Potsdam mit einem soliden Fundament im Software Engineering, von Programmierung und Algorithmen bis zu Datenbanken und Systemdesign.", "details": "Details", "Co-founded Taply": "Mitgründung von Taply", "AI fintech startup, November 2024": "KI-Fintech-Startup, November 2024", "Co-founded an AI-powered expense splitting platform. As Chief Product Officer I shape the product, define the architecture and coordinate the team from idea to live product.": "Mitgründung einer KI-gestützten Plattform zum Aufteilen von Ausgaben. Als Chief Product Officer gestalte ich das Produkt, definiere die Architektur und koordiniere das Team von der Idee bis zum fertigen Produkt.", "Became a Peer Leader": "Peer Leader geworden", "University of Europe for Applied Sciences, March 2025": "University of Europe for Applied Sciences, März 2025", "Supported onboarding and mentoring of new students and led planning of campus and off-campus events, including orientation.": "Neue Studierende beim Ankommen und als Mentorin begleitet und die Planung von Veranstaltungen auf und außerhalb des Campus geleitet, einschließlich der Orientierungswoche.", "Student Service & Activities Coordinator": "Koordinatorin für Studierendenservice & Aktivitäten", "University of Europe for Applied Sciences, March 2026": "University of Europe for Applied Sciences, März 2026", "Acting as the bridge between students and university departments, helping students through university processes and coordinating student activities.": "Schnittstelle zwischen Studierenden und den Abteilungen der Hochschule: Ich unterstütze Studierende bei Hochschulprozessen und koordiniere studentische Aktivitäten.", "Full-Stack Web Developer Intern": "Praktikantin Full-Stack-Webentwicklung", "Student HUB at UE, September 2026": "Student HUB der UE, September 2026", "Building a full-stack website for student life at UE, with a Django backend, a responsive frontend and an AI chatbot, managed in Jira with Agile practices.": "Entwicklung einer Full-Stack-Website für das Studierendenleben an der UE mit Django-Backend, responsivem Frontend und KI-Chatbot, agil organisiert in Jira.", "Next": "Als Nächstes", "Master's degree": "Masterstudium", "Next chapter": "Nächstes Kapitel", "After my bachelor's, I plan to continue with a master's degree and go deeper into software engineering.": "Nach dem Bachelor möchte ich ein Masterstudium anschließen und mich weiter in Software Engineering vertiefen.", "things I've built": "was ich gebaut habe", "// 7 projects · real problems · real solutions": "// 7 Projekte · echte Probleme · echte Lösungen", "All": "Alle", "AI": "KI", "Embedded · CLI": "Embedded · CLI", "Production-ready diagnostic tool for parsing and analyzing CAN bus log files used in automotive ECU communication.": "Produktionsreifes Diagnosetool zum Parsen und Analysieren von CAN-Bus-Logdateien aus der ECU-Kommunikation im Fahrzeug.", "Detects anomalies: flooding, unknown IDs, and signal dropouts": "Erkennt Anomalien: Flooding, unbekannte IDs und Signalausfälle", "Generates structured JSON and visual HTML diagnostic reports": "Erstellt strukturierte JSON- und visuelle HTML-Diagnoseberichte", "Dockerized with full test coverage — reflects real ECU testing workflows": "Dockerisiert mit vollständiger Testabdeckung, angelehnt an reale ECU-Testabläufe", "Automotive": "Automotive", "Source": "Code", "Automated regression testing framework for validating embedded firmware updates across CI pipelines.": "Automatisiertes Regressionstest-Framework zur Validierung von Firmware-Updates für eingebettete Systeme in CI-Pipelines.", "Binary parsing and SHA256 integrity verification per firmware package": "Binär-Parsing und SHA256-Integritätsprüfung für jedes Firmware-Paket", "Automated Pytest pipelines for continuous firmware validation": "Automatisierte Pytest-Pipelines zur kontinuierlichen Firmware-Validierung", "Dockerized environment for fully reproducible CI-based testing": "Dockerisierte Umgebung für vollständig reproduzierbare Tests in der CI", "AI · Mobile · Startup": "KI · Mobile · Startup", "Taply — AI Payment Splitting": "Taply — KI-Zahlungsaufteilung", "Co-founded fintech mobile app that removes friction from shared expenses — from dinner bills to group travel.": "Mitgegründete Fintech-App, die geteilte Ausgaben einfach macht, von der Restaurantrechnung bis zur Gruppenreise.", "AI-powered receipt scanning with automatic cost splitting": "KI-gestütztes Scannen von Belegen mit automatischer Kostenaufteilung", "Real-time payment notifications and smart loyalty rewards": "Zahlungsbenachrichtigungen in Echtzeit und smarte Treueprämien", "Scalable backend architecture serving a live product": "Skalierbare Backend-Architektur für ein Live-Produkt", "AI · Full-Stack": "KI · Full-Stack", "Dilo — AI Emotional Support": "Dilo — KI für emotionale Unterstützung", "Full-stack mental wellness app addressing the accessibility gap in emotional support — built when therapy isn't available.": "Full-Stack-App für mentales Wohlbefinden, die die Lücke bei emotionaler Unterstützung schließt, für Momente, in denen keine Therapie verfügbar ist.", "Dual modes: friendly companion and psychologist persona": "Zwei Modi: freundliche Begleiterin und Psychologin", "Mood-based recommendations with 7-language support": "Stimmungsbasierte Empfehlungen in 7 Sprachen", "Built with React, TypeScript, Vite, and Tailwind CSS": "Gebaut mit React, TypeScript, Vite und Tailwind CSS", "Unified student collaboration platform — one place for tasks, resource sharing, and academic teamwork.": "Zentrale Kollaborationsplattform für Studierende: ein Ort für Aufgaben, geteilte Materialien und Teamarbeit im Studium.", "Task management, resource sharing, and real-time collaboration": "Aufgabenverwaltung, geteilte Materialien und Zusammenarbeit in Echtzeit", "Scalable component architecture for multi-university use": "Skalierbare Komponentenarchitektur für den Einsatz an mehreren Hochschulen", "Built with React, TypeScript, Tailwind CSS, and Vite": "Gebaut mit React, TypeScript, Tailwind CSS und Vite", "Scientific Calculator": "Wissenschaftlicher Taschenrechner", "Java-based GUI calculator with full scientific operations — logs, trig, and more — on a clean OOP architecture.": "Java-Taschenrechner mit grafischer Oberfläche und allen wissenschaftlichen Funktionen, von Logarithmen bis Trigonometrie, auf einer sauberen OOP-Architektur.", "Scientific operations: logarithmic, trigonometric, and standard": "Wissenschaftliche Funktionen: logarithmisch, trigonometrisch und Grundrechenarten", "Clean OOP design separating logic from presentation layer": "Sauberes OOP-Design mit Trennung von Logik und Darstellung", "Java Swing GUI with keyboard and mouse support": "Java-Swing-Oberfläche mit Tastatur- und Mausbedienung", "Stock-market application developed as a university team project, available as a Flutter mobile app and a responsive web app on one shared backend, so a single account works across both.": "Börsen-App, entwickelt als Teamprojekt im Studium, verfügbar als Flutter-App und als responsive Web-App mit gemeinsamem Backend, sodass ein Konto für beide funktioniert.", "Live quotes, charts and market news from financial APIs": "Live-Kurse, Charts und Marktnachrichten aus Finanz-APIs", "Portfolio tracking and watchlists": "Portfolio-Tracking und Watchlists", "Secure sign-in and email verification with Firebase authentication, data sync and hosting": "Sichere Anmeldung und E-Mail-Verifizierung mit Firebase für Authentifizierung, Datensynchronisierung und Hosting", "work & leadership": "Arbeit & Führung", "Sep 2026 – Present": "Sep. 2026 – heute", "Full-Stack Web Developer Intern, Student HUB": "Praktikantin Full-Stack-Webentwicklung, Student HUB", "Building a full-stack website for UE's Peer Leader and Student Council programmes, from database models and Django backend to a responsive frontend": "Entwicklung einer Full-Stack-Website für die Peer-Leader- und Student-Council-Programme der UE, von Datenbankmodellen und Django-Backend bis zum responsiven Frontend", "Developed an AI chatbot that answers students' questions using the site's FAQ and event information": "Entwicklung eines KI-Chatbots, der Fragen von Studierenden anhand der FAQ- und Veranstaltungsinformationen der Website beantwortet", "Implementing API integrations and a server-side contact form, and preparing deployment to AWS": "Umsetzung von API-Integrationen und einem serverseitigen Kontaktformular sowie Vorbereitung des Deployments auf AWS", "Planning work in Jira with Agile practices and keeping technical documentation up to date": "Agile Arbeitsplanung in Jira und Pflege der technischen Dokumentation", "Nov 2024 – Present": "Nov. 2024 – heute", "Co-Founder & Chief Product Officer": "Mitgründerin & Chief Product Officer", "Leading development of an AI-powered expense-splitting platform from the ground up": "Leitung der Entwicklung einer KI-gestützten Plattform zum Aufteilen von Ausgaben von Grund auf", "Defining product architecture and coordinating development processes across the team": "Definition der Produktarchitektur und Koordination der Entwicklungsprozesse im Team", "Managing full product lifecycle from ideation to live deployment": "Steuerung des gesamten Produktlebenszyklus von der Idee bis zum Livegang", "Mar 2026 – Present": "März 2026 – heute", "Student Service and Activities Coordinator · Part-time": "Koordinatorin für Studierendenservice und Aktivitäten · Teilzeit", "Acting as the primary bridge between students and university departments, ensuring information flows clearly and efficiently": "Zentrale Schnittstelle zwischen Studierenden und den Abteilungen der Hochschule für einen klaren und effizienten Informationsfluss", "Supporting students in navigating university processes, resolving issues and answering queries": "Unterstützung von Studierenden bei Hochschulprozessen, beim Lösen von Problemen und bei Fragen", "Coordinating student activities and facilitating communication across services": "Koordination studentischer Aktivitäten und Förderung der Kommunikation zwischen den Services", "Mar 2025 – Mar 2026": "März 2025 – März 2026", "Primary point of contact for inquiries about university and student experience": "Erste Ansprechperson für Fragen rund um Hochschule und Studienalltag", "Fostered meaningful social engagement and networking opportunities for new students": "Förderung von sozialem Austausch und Vernetzung für neue Studierende", "Led planning and execution of campus and off-campus events, including orientation": "Leitung von Planung und Durchführung von Veranstaltungen auf und außerhalb des Campus, einschließlich der Orientierungswoche", "Collaborated with leadership through regular meetings and strategic task fulfilment": "Zusammenarbeit mit der Hochschulleitung in regelmäßigen Meetings und bei strategischen Aufgaben", "tech stack": "Tech-Stack", "Languages": "Programmiersprachen", "core programming": "Programmierung", "Frontend & Mobile": "Frontend & Mobile", "client & mobile": "Client & Mobile", "DevOps & CI": "DevOps & CI", "infrastructure": "Infrastruktur", "Databases & Tools": "Datenbanken & Tools", "storage & design": "Daten & Design", "Operating Systems": "Betriebssysteme", "environments": "Umgebungen", "Leadership": "Führung", "soft skills": "Soft Skills", "Team Leadership": "Teamführung", "Public Speaking": "Präsentieren", "Cross-functional": "Bereichsübergreifend", "Conflict Resolution": "Konfliktlösung", "get in touch": "schreib mir", "Let's build something together.": "Lass uns gemeinsam etwas bauen.", "I'm actively looking for internships and junior opportunities where I can contribute quickly and grow with a strong engineering team. Whether it's an internship offer, collaboration, or just a conversation — feel free to reach out.": "Ich suche aktiv nach Praktika und Junior-Stellen, in denen ich schnell etwas beitragen und mit einem starken Engineering-Team wachsen kann. Ob Praktikumsangebot, Zusammenarbeit oder einfach ein Gespräch: Melde dich gern.", "Email": "E-Mail", "Name": "Name", "Subject": "Betreff", "Message": "Nachricht", "Send message": "Nachricht senden", "· © 2026 · Built with code": "· © 2026 · Mit Code gebaut", "Back to top ↑": "Nach oben ↑", "Your name": "Dein Name", "your@email.com": "deine@email.de", "Internship offer, collaboration...": "Praktikumsangebot, Zusammenarbeit...", "Hi Ada, I wanted to...": "Hallo Ada, ich wollte...", "Switch to dark mode": "Zum dunklen Modus wechseln", "Switch to light mode": "Zum hellen Modus wechseln", "Please fill in your name, email and message.": "Bitte gib deinen Namen, deine E-Mail-Adresse und eine Nachricht ein.", "Please enter a valid email address.": "Bitte gib eine gültige E-Mail-Adresse ein.", "Please fill in name, email and message.": "Bitte gib deinen Namen, deine E-Mail-Adresse und eine Nachricht ein.", "Sending...": "Wird gesendet...", "Something went wrong.": "Etwas ist schiefgelaufen.", "Mail service is not configured.": "Der Mailversand ist nicht eingerichtet.", "Message could not be sent. Please email me directly.": "Die Nachricht konnte nicht gesendet werden. Bitte schreib mir direkt per E-Mail.", "Thanks! Your message was sent — check your inbox for a confirmation.": "Danke! Deine Nachricht wurde gesendet. In deinem Postfach findest du eine Bestätigung.", " You can also email ada.acikyol@gmail.com directly.": " Du kannst mir auch direkt an ada.acikyol@gmail.com schreiben."};
+let LANG = 'en';
+function __t(en) { return LANG === 'de' && I18N_DE[en] !== undefined ? I18N_DE[en] : en; }
+(function () {
+  const norm = v => v.replace(/\s+/g, ' ').trim();
+  const textNodes = [];
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+    acceptNode: n => n.parentElement.closest('script,style,svg,#typed-word') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT
+  });
+  while (walker.nextNode()) {
+    const n = walker.currentNode, key = norm(n.nodeValue);
+    if (key && I18N_DE[key] !== undefined) {
+      const lead = n.nodeValue.match(/^\s*/)[0], trail = n.nodeValue.match(/\s*$/)[0];
+      textNodes.push({ n, en: n.nodeValue, de: lead + I18N_DE[key] + trail });
+    }
+  }
+  const attrNodes = [];
+  document.querySelectorAll('[placeholder]').forEach(el => {
+    const en = el.getAttribute('placeholder');
+    if (I18N_DE[en] !== undefined) attrNodes.push({ el, a: 'placeholder', en });
+  });
+  const btn = document.querySelector('.lang-toggle');
+  function apply(lang) {
+    LANG = lang;
+    textNodes.forEach(t => { t.n.nodeValue = lang === 'de' ? t.de : t.en; });
+    attrNodes.forEach(t => t.el.setAttribute(t.a, lang === 'de' ? I18N_DE[t.en] : t.en));
+    document.documentElement.lang = lang;
+    if (btn) {
+      btn.querySelectorAll('[data-l]').forEach(s => s.classList.toggle('on', s.dataset.l === lang));
+      btn.setAttribute('aria-label', lang === 'de' ? 'Switch to English' : 'Auf Deutsch umschalten');
+    }
+    if (typeof WORDS !== 'undefined') { words = WORDS[lang]; wi = 0; ci = 0; deleting = false; }
+    if (window.__syncTheme) window.__syncTheme();
+  }
+  let saved = null;
+  try { saved = localStorage.getItem('lang'); } catch (e) {}
+  if (saved === 'de') apply('de');
+  if (btn) btn.addEventListener('click', () => {
+    const next = LANG === 'de' ? 'en' : 'de';
+    apply(next);
+    try { localStorage.setItem('lang', next); } catch (e) {}
+  });
+})();
+
 // ── THEME ──
 (function () {
   const root = document.documentElement;
   const btn = document.querySelector('.theme-toggle');
   if (!btn) return;
-  const sync = () => btn.setAttribute('aria-label', root.dataset.theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
+  const sync = () => btn.setAttribute('aria-label', __t(root.dataset.theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'));
+  window.__syncTheme = sync;
   sync();
   btn.addEventListener('click', () => {
     const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
@@ -1380,14 +1438,14 @@ window.addEventListener('scroll', () => {
     const data = Object.fromEntries(new FormData(form).entries());
 
     if (!data.name.trim() || !data.email.trim() || !data.message.trim()) {
-      return show('Please fill in your name, email and message.', 'err');
+      return show(__t('Please fill in your name, email and message.'), 'err');
     }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email.trim())) {
-      return show('Please enter a valid email address.', 'err');
+      return show(__t('Please enter a valid email address.'), 'err');
     }
 
     btn.disabled = true;
-    btnText.textContent = 'Sending...';
+    btnText.textContent = __t('Sending...');
     show('', '');
 
     try {
@@ -1399,12 +1457,12 @@ window.addEventListener('scroll', () => {
       const out = await res.json().catch(() => ({}));
       if (!res.ok || !out.ok) throw new Error(out.error || 'Something went wrong.');
       form.reset();
-      show("Thanks! Your message was sent — check your inbox for a confirmation.", 'ok');
+      show(__t("Thanks! Your message was sent — check your inbox for a confirmation."), 'ok');
     } catch (err) {
-      show((err.message || 'Something went wrong.') + ' You can also email ada.acikyol@gmail.com directly.', 'err');
+      show(__t(err.message || 'Something went wrong.') + __t(' You can also email ada.acikyol@gmail.com directly.'), 'err');
     } finally {
       btn.disabled = false;
-      btnText.textContent = 'Send message';
+      btnText.textContent = __t('Send message');
     }
   });
 })();
